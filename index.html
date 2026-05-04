@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Kind of Healthcare Professional Are You? — The Cleveland Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Paralucent';
+    src: local('Paralucent Bold'), local('Paralucent-Bold');
+    font-weight: 700;
+  }
+
+  :root {
+    --green: #164430;
+    --white: #FFFFFF;
+    --orange: #EE7331;
+    --pink: #C0629A;
+    --mid-green: #086C43;
+    --red: #CC1E4B;
+    --aqua: #19B9A9;
+    --blue: #1A8DA9;
+    --gray: #F3F2F0;
+    --light-orange: #DBD5CA;
+    --black: #000000;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans Pro', sans-serif;
+    background: var(--green);
+    min-height: 100vh;
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 85%, rgba(25,185,169,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 85% 15%, rgba(26,141,169,0.10) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(8,108,67,0.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Header */
+  .site-header {
+    padding: 1.5rem 0 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    margin-bottom: 0;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .org-name {
+    font-family: 'Paralucent', 'Source Sans Pro', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.85);
+    text-transform: uppercase;
+  }
+  .header-tag {
+    font-size: 12px;
+    color: var(--aqua);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 3rem 0 2.5rem;
+    text-align: center;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--aqua);
+    background: rgba(25,185,169,0.15);
+    border: 1px solid rgba(25,185,169,0.3);
+    border-radius: 20px;
+    padding: 5px 16px;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: 'Paralucent', 'Source Sans Pro', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--aqua); }
+  .hero p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.72);
+    max-width: 500px;
+    margin: 0 auto 2rem;
+  }
+  .start-btn {
+    display: inline-block;
+    background: var(--aqua);
+    color: var(--white);
+    font-family: 'Paralucent', 'Source Sans Pro', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    padding: 14px 36px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+  .start-btn:hover { background: #14a393; transform: translateY(-1px); }
+
+  /* Progress bar */
+  .progress-section {
+    margin-bottom: 2rem;
+    display: none;
+  }
+  .progress-section.visible { display: block; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .progress-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  .progress-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--aqua);
+  }
+  .progress-track {
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--mid-green), var(--aqua));
+    border-radius: 3px;
+    transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .step-dots {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    justify-content: center;
+  }
+  .step-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    transition: background 0.3s;
+  }
+  .step-dot.done { background: var(--mid-green); }
+  .step-dot.active { background: var(--aqua); transform: scale(1.3); }
+
+  /* Quiz card */
+  .quiz-section.hidden { display: none; }
+  .quiz-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(8px);
+  }
+  .q-number {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--aqua);
+    margin-bottom: 0.75rem;
+  }
+  .q-text {
+    font-family: 'Paralucent', 'Source Sans Pro', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    line-height: 1.4;
+    color: var(--white);
+    margin-bottom: 1.75rem;
+  }
+
+  /* Options */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: left;
+    width: 100%;
+    color: inherit;
+  }
+  .opt-btn:hover {
+    background: rgba(25,185,169,0.08);
+    border-color: rgba(25,185,169,0.35);
+  }
+  .opt-btn.selected {
+    background: rgba(25,185,169,0.14);
+    border-color: var(--aqua);
+  }
+  .opt-letter {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.6);
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.18s;
+  }
+  .opt-btn.selected .opt-letter {
+    background: var(--aqua);
+    border-color: var(--aqua);
+    color: #fff;
+  }
+  .opt-text {
+    font-size: 15px;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.85);
+  }
+  .opt-btn.selected .opt-text { color: #fff; }
+
+  /* Nav */
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+  }
+  .nav-back {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 10px 22px;
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+    font-family: 'Source Sans Pro', sans-serif;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .nav-back:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+  .nav-back:disabled { opacity: 0.2; cursor: not-allowed; }
+  .nav-next {
+    background: var(--aqua);
+    border: none;
+    border-radius: 6px;
+    padding: 11px 28px;
+    color: #fff;
+    font-family: 'Paralucent', 'Source Sans Pro', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .nav-next:hover:not(:disabled) { background: #14a393; transform: translateY(-1px); }
+  .nav-next:disabled { background: rgba(25,185,169,0.3); cursor: not-allowed; }
+
+  /* ===== RESULT SCREEN ===== */
+  .result-screen { display: none; }
+  .result-screen.visible { display: block; animation: fadeUp 0.6s ease forwards; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-hero {
+    text-align: center;
+    padding: 2.5rem 0 2rem;
+  }
+  .archetype-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 20px;
+    padding: 5px 18px;
+    margin-bottom: 1rem;
+  }
+  .result-title {
+    font-family: 'Paralucent', 'Source Sans Pro', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .result-icon {
+    font-size: 56px;
+    line-height: 1;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .result-desc {
+    font-size: 17px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.78);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .traits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 2rem 0;
+  }
+  .trait-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .trait-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 5px;
+  }
+  .trait-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.88);
+  }
+
+  .score-section {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .score-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1rem;
+  }
+  .score-bars { display: flex; flex-direction: column; gap: 10px; }
+  .score-bar-row { display: flex; align-items: center; gap: 10px; }
+  .score-bar-name { font-size: 13px; color: rgba(255,255,255,0.7); min-width: 130px; }
+  .score-bar-track { flex: 1; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+  .score-bar-fill { height: 100%; border-radius: 3px; }
+  .score-bar-num { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.5); min-width: 24px; text-align: right; }
+
+  /* Divider */
+  .result-divider { height: 1px; background: rgba(255,255,255,0.1); margin: 2rem 0; }
+
+  /* CTA section */
+  .cta-stack { display: flex; flex-direction: column; gap: 16px; margin-bottom: 2rem; }
+
+  .cta-card {
+    border-radius: 14px;
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-card-green {
+    background: rgba(8,108,67,0.25);
+    border: 1px solid rgba(8,108,67,0.5);
+  }
+  .cta-card-pink {
+    background: rgba(192,98,154,0.15);
+    border: 1px solid rgba(192,98,154,0.4);
+  }
+  .cta-card-orange {
+    background: rgba(238,115,49,0.12);
+    border: 1px solid rgba(238,115,49,0.35);
+  }
+  .cta-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .cta-green-label { color: var(--aqua); }
+  .cta-pink-label { color: var(--pink); }
+  .cta-orange-label { color: var(--orange); }
+  .cta-title {
+    font-family: 'Paralucent', 'Source Sans Pro', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+  .cta-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1.25rem;
+    line-height: 1.55;
+  }
+
+  /* Email form */
+  .email-form { display: flex; gap: 8px; flex-wrap: wrap; }
+  .email-input {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 11px 14px;
+    font-size: 14px;
+    color: #fff;
+    font-family: 'Source Sans Pro', sans-serif;
+    outline: none;
+    transition: border-color 0.18s;
+  }
+  .email-input::placeholder { color: rgba(255,255,255,0.35); }
+  .email-input:focus { border-color: var(--aqua); }
+  .email-submit {
+    background: var(--mid-green);
+    border: none;
+    border-radius: 6px;
+    padding: 11px 22px;
+    color: #fff;
+    font-family: 'Paralucent', 'Source Sans Pro', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: background 0.18s;
+    white-space: nowrap;
+  }
+  .email-submit:hover { background: #065c38; }
+  .email-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .form-success {
+    display: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--aqua);
+    padding: 10px 0 0;
+  }
+  .form-success.visible { display: block; }
+
+  /* Donate btn */
+  .donate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--pink);
+    color: #fff;
+    font-family: 'Paralucent', 'Source Sans Pro', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 26px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.18s, transform 0.15s;
+    letter-spacing: 0.03em;
+  }
+  .donate-btn:hover { background: #a8527f; transform: translateY(-1px); }
+  .donate-icon { width: 16px; height: 16px; }
+
+  /* Secondary CTA row */
+  .cta-secondary-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  /* Retake btn */
+  .retake-btn {
+    flex: 1;
+    min-width: 180px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 8px;
+    padding: 13px 24px;
+    color: rgba(255,255,255,0.7);
+    font-family: 'Source Sans Pro', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    text-align: center;
+  }
+  .retake-btn:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+  /* Visit website btn */
+  .website-btn {
+    flex: 1;
+    min-width: 180px;
+    background: rgba(238,115,49,0.12);
+    border: 1px solid rgba(238,115,49,0.4);
+    border-radius: 8px;
+    padding: 13px 24px;
+    color: var(--orange);
+    font-family: 'Paralucent', 'Source Sans Pro', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .website-btn:hover { background: rgba(238,115,49,0.2); border-color: var(--orange); }
+
+  /* Footer */
+  .site-footer {
+    text-align: center;
+    padding: 2rem 0;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 1rem;
+  }
+
+  /* Confetti canvas */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  @media (max-width: 480px) {
+    .traits-grid { grid-template-columns: 1fr; }
+    .quiz-card { padding: 1.75rem 1.25rem; }
+    .email-form { flex-direction: column; }
+    .email-input { min-width: 100%; }
+    .cta-secondary-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="org-name">The Cleveland Foundation</div>
+    <div class="header-tag">Healthcare Series</div>
+  </div>
+</header>
+
+<!-- HERO / START -->
+<div id="hero-section" class="container">
+  <div class="hero">
+    <div class="eyebrow">10-Question Quiz</div>
+    <h1>What kind of<br><span>healthcare professional</span> are you?</h1>
+    <p>Discover your care archetype — and how your instincts shape the way you connect with patients, solve problems, and lead in your field.</p>
+    <button class="start-btn" onclick="startQuiz()">Begin the Quiz</button>
+  </div>
+</div>
+
+<!-- QUIZ SECTION -->
+<div id="quiz-section" class="container quiz-section hidden" style="display:none">
+
+  <div style="padding-top: 2rem;"></div>
+
+  <!-- Progress -->
+  <div class="progress-section visible" id="progress-section">
+    <div class="progress-meta">
+      <span class="progress-label">Your progress</span>
+      <span class="progress-count" id="progress-count">1 of 10</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+    <div class="step-dots" id="step-dots"></div>
+  </div>
+
+  <!-- Question Card -->
+  <div class="quiz-card">
+    <div class="q-number" id="q-number">Question 1</div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+  </div>
+
+  <!-- Nav -->
+  <div class="quiz-nav">
+    <button class="nav-back" id="back-btn" onclick="goBack()" disabled>← Back</button>
+    <button class="nav-next" id="next-btn" onclick="goNext()" disabled>Next →</button>
+  </div>
+
+  <div style="padding-bottom: 3rem;"></div>
+</div>
+
+<!-- RESULT SECTION -->
+<div id="result-section" class="container result-screen">
+  <div class="result-hero" id="result-hero"></div>
+
+  <div class="traits-grid" id="traits-grid"></div>
+
+  <div class="score-section">
+    <div class="score-title">Your score breakdown</div>
+    <div class="score-bars" id="score-bars"></div>
+  </div>
+
+  <div class="result-divider"></div>
+
+  <!-- CTA Stack -->
+  <div class="cta-stack">
+
+    <!-- Email signup -->
+    <div class="cta-card cta-card-green">
+      <div class="cta-label cta-green-label">Stay Connected</div>
+      <div class="cta-title">Keep in touch and see how the Cleveland Foundation supports healthcare professionals in our community</div>
+      <div class="cta-sub">Join our network and receive updates on programs, events, and resources for Cleveland's healthcare community.</div>
+      <form class="email-form" id="email-form" onsubmit="submitEmail(event)">
+        <input type="text" class="email-input" id="email-name" placeholder="Your name" required style="min-width:140px;flex:0.6">
+        <input type="email" class="email-input" id="email-addr" placeholder="Your email address" required>
+        <button type="submit" class="email-submit">Stay in touch</button>
+      </form>
+      <div class="form-success" id="form-success">
+        ✓ You're on the list! We'll be in touch soon.
+      </div>
+    </div>
+
+    <!-- Donate -->
+    <div class="cta-card cta-card-pink">
+      <div class="cta-label cta-pink-label">Make an Impact</div>
+      <div class="cta-title">Support healthcare initiatives in our city</div>
+      <div class="cta-sub">Your gift helps the Cleveland Foundation invest in the programs and people shaping the future of care in our community.</div>
+      <a href="https://donate.stripe.com/3cI8wP8YZ3Tg2ka2H24c81Y" target="_blank" class="donate-btn">
+        <svg class="donate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Donate Now
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Secondary CTAs -->
+  <div class="cta-secondary-row">
+    <button class="retake-btn" onclick="retakeQuiz()">↺ Retake the quiz</button>
+    <a href="https://www.clevelandfoundation.org/" target="_blank" class="website-btn">
+      Visit our website →
+    </a>
+  </div>
+
+  <div style="padding-bottom: 1rem;"></div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    © The Cleveland Foundation · Healthcare Initiative
+  </div>
+</footer>
+
+<script>
+const questions = [
+  {
+    text: "A patient presents with an ambiguous set of symptoms. What's your first instinct?",
+    options: [
+      { text: "Run through a systematic differential — I want to eliminate possibilities methodically before acting.", type: "D" },
+      { text: "Sit down and ask them to describe their experience in their own words. The story usually reveals the answer.", type: "C" },
+      { text: "Pull in a colleague or consult the literature — the best answer here is a collaborative one.", type: "T" },
+      { text: "Trust my gut and move quickly. In healthcare, hesitation costs people.", type: "A" }
+    ]
+  },
+  {
+    text: "A patient refuses a treatment you strongly believe they need. How do you respond?",
+    options: [
+      { text: "I present the clinical evidence clearly and document the conversation. The decision tree is important.", type: "D" },
+      { text: "I take time to understand their hesitation. Fear and mistrust are often at the root of refusal.", type: "C" },
+      { text: "I loop in social work, family, or a patient advocate — this is bigger than one conversation.", type: "T" },
+      { text: "I push back firmly. My job is to advocate for their health, even when they resist.", type: "A" }
+    ]
+  },
+  {
+    text: "How do you approach keeping up with medical advances and new evidence?",
+    options: [
+      { text: "I read journals and attend conferences systematically — staying current is non-negotiable.", type: "D" },
+      { text: "I focus on what changes how I listen and communicate — human connection evolves too.", type: "C" },
+      { text: "I rely on my team and interdisciplinary rounds — we learn better together than alone.", type: "T" },
+      { text: "I look for emerging tools and techniques I can adopt quickly to improve outcomes.", type: "A" }
+    ]
+  },
+  {
+    text: "You're in a high-pressure situation — a code, a trauma, a rapid deterioration. What describes you best?",
+    options: [
+      { text: "I anchor to protocol. Structure keeps everyone safe when the stakes are highest.", type: "D" },
+      { text: "I check in with the patient or family first, even briefly — connection matters even in chaos.", type: "C" },
+      { text: "I delegate clearly and keep communication open across the team.", type: "T" },
+      { text: "I act decisively and take the lead. Someone has to move first.", type: "A" }
+    ]
+  },
+  {
+    text: "How would your colleagues describe your bedside manner?",
+    options: [
+      { text: "Thorough and precise — patients always leave knowing exactly what's happening and why.", type: "D" },
+      { text: "Warm and human — patients often say they feel truly heard for the first time.", type: "C" },
+      { text: "Collaborative — I introduce the whole team and make sure patients know who's in their corner.", type: "T" },
+      { text: "Confident and direct — patients trust that someone is in charge and focused on getting them better.", type: "A" }
+    ]
+  },
+  {
+    text: "What does quality care mean to you at its core?",
+    options: [
+      { text: "Accurate diagnosis, evidence-based treatment, and measurable outcomes.", type: "D" },
+      { text: "A patient who feels respected, understood, and active in their own care.", type: "C" },
+      { text: "A coordinated system where no one falls through the cracks.", type: "T" },
+      { text: "Swift, effective intervention that changes a patient's trajectory.", type: "A" }
+    ]
+  },
+  {
+    text: "A colleague makes a clinical decision you disagree with. What do you do?",
+    options: [
+      { text: "I cite the relevant research or guidelines — let's anchor the conversation in evidence.", type: "D" },
+      { text: "I approach them privately and ask about their reasoning — I want to understand before I judge.", type: "C" },
+      { text: "I raise it in rounds or with the team — patient safety is a collective responsibility.", type: "T" },
+      { text: "I speak up immediately and clearly. I won't stay quiet when a patient could be harmed.", type: "A" }
+    ]
+  },
+  {
+    text: "How do you approach patient education and health literacy?",
+    options: [
+      { text: "I use clear, structured explanations and make sure they understand before we move on.", type: "D" },
+      { text: "I meet them where they are — I ask what they already know and build from there.", type: "C" },
+      { text: "I involve family, community health workers, or care navigators whenever possible.", type: "T" },
+      { text: "I'm direct and efficient — I give them what they need to act, and I make the path forward clear.", type: "A" }
+    ]
+  },
+  {
+    text: "What aspect of healthcare frustrates you most?",
+    options: [
+      { text: "When clinical decisions are made without sufficient data or evidence to support them.", type: "D" },
+      { text: "When patients feel like a number — rushed through a system that never really sees them.", type: "C" },
+      { text: "When silos prevent providers from working together to address the full picture of a patient's life.", type: "T" },
+      { text: "When bureaucracy slows down the ability to act and actually help people.", type: "A" }
+    ]
+  },
+  {
+    text: "A colleague asks what makes a great healthcare professional. What do you say?",
+    options: [
+      { text: "Rigor. The best clinicians are disciplined, evidence-grounded, and never stop questioning.", type: "D" },
+      { text: "Empathy. Medicine without compassion is just mechanics.", type: "C" },
+      { text: "Humility. Recognizing that one person can't do it alone — and building the team to prove it.", type: "T" },
+      { text: "Courage. The willingness to act when others hesitate, and to fight for patients no matter what.", type: "A" }
+    ]
+  }
+];
+
+const archetypes = {
+  D: {
+    name: "The Diagnostician",
+    badge: "Evidence-based · Analytical",
+    badgeBg: "#1A8DA9", badgeText: "#e6f7fb",
+    icon: "🔬",
+    barColor: "#1A8DA9",
+    desc: "You are the careful mind in the room. Where others act on instinct, you act on evidence. Your strength is the systematic thinking that turns ambiguous symptoms into clear diagnoses — and your patients trust you because you never guess when you can know. You hold the field accountable to rigour, and that commitment saves lives.",
+    traits: [
+      { label: "Care approach", val: "Systematic & evidence-driven" },
+      { label: "Decision style", val: "Data before action" },
+      { label: "Key strength", val: "Differential diagnosis" },
+      { label: "Core belief", val: "Precision is an act of care" }
+    ]
+  },
+  C: {
+    name: "The Caregiver",
+    badge: "Compassionate · Patient-centred",
+    badgeBg: "#19B9A9", badgeText: "#fff",
+    icon: "🤝",
+    barColor: "#19B9A9",
+    desc: "You practise medicine from the inside out. You understand that healing begins with being heard — and your patients know it from the moment you walk into the room. Where others see a case, you see a person with a story that matters. Your warmth isn't soft; it is the most powerful clinical instrument you have.",
+    traits: [
+      { label: "Care approach", val: "Relational & whole-person" },
+      { label: "Decision style", val: "Collaborative with patient" },
+      { label: "Key strength", val: "Trust-building" },
+      { label: "Core belief", val: "Empathy is clinical skill" }
+    ]
+  },
+  T: {
+    name: "The Team Builder",
+    badge: "Collaborative · Systems-minded",
+    badgeBg: "#086C43", badgeText: "#d0f5e8",
+    icon: "🏥",
+    barColor: "#086C43",
+    desc: "You understand what most clinicians take years to learn: no one person can deliver great care alone. You build bridges — between specialties, departments, patients, and families. You see the gaps in the system before they become harm, and you fill them. Your superpower is coordination, and it quietly saves more lives than any single heroic act.",
+    traits: [
+      { label: "Care approach", val: "Interdisciplinary & coordinated" },
+      { label: "Decision style", val: "Consensus & consultation" },
+      { label: "Key strength", val: "Care coordination" },
+      { label: "Core belief", val: "Great care is collective" }
+    ]
+  },
+  A: {
+    name: "The Advocate",
+    badge: "Decisive · Mission-driven",
+    badgeBg: "#EE7331", badgeText: "#fff",
+    icon: "🛡️",
+    barColor: "#EE7331",
+    desc: "You fight for your patients. Bureaucracy, hesitation, and systemic inertia are obstacles you refuse to accept when someone's health is on the line. You act when others deliberate, and you speak up when others stay quiet. Your directness can unsettle — but in the moments that matter most, it is exactly what patients need in their corner.",
+    traits: [
+      { label: "Care approach", val: "Action-oriented & direct" },
+      { label: "Decision style", val: "Swift & conviction-led" },
+      { label: "Key strength", val: "Patient advocacy" },
+      { label: "Core belief", val: "Urgency is a form of respect" }
+    ]
+  }
+};
+
+const typeNames = {
+  D: "The Diagnostician",
+  C: "The Caregiver",
+  T: "The Team Builder",
+  A: "The Advocate"
+};
+
+const letters = ['A','B','C','D'];
+let current = 0;
+let answers = new Array(10).fill(null);
+
+function startQuiz() {
+  document.getElementById('hero-section').style.display = 'none';
+  const qs = document.getElementById('quiz-section');
+  qs.style.display = 'block';
+  qs.classList.remove('hidden');
+  renderDots();
+  renderQuestion();
+}
+
+function renderDots() {
+  const dots = document.getElementById('step-dots');
+  dots.innerHTML = Array.from({length: 10}, (_, i) =>
+    `<div class="step-dot${i === current ? ' active' : (answers[i] !== null ? ' done' : '')}" id="dot-${i}"></div>`
+  ).join('');
+}
+
+function updateDots() {
+  for (let i = 0; i < 10; i++) {
+    const d = document.getElementById('dot-' + i);
+    if (!d) continue;
+    d.className = 'step-dot' + (i === current ? ' active' : (answers[i] !== null ? ' done' : ''));
+  }
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById('q-number').textContent = `Question ${current + 1} of 10`;
+  document.getElementById('q-text').textContent = q.text;
+
+  const pct = (current / 10) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-count').textContent = `${current + 1} of 10`;
+
+  const opts = document.getElementById('options');
+  opts.innerHTML = q.options.map((opt, i) => `
+    <button type="button" class="opt-btn${answers[current] === i ? ' selected' : ''}" onclick="selectOption(${i})">
+      <div class="opt-letter">${letters[i]}</div>
+      <div class="opt-text">${opt.text}</div>
+    </button>
+  `).join('');
+
+  document.getElementById('back-btn').disabled = current === 0;
+  document.getElementById('next-btn').disabled = answers[current] === null;
+  document.getElementById('next-btn').textContent = current === 9 ? 'See my results →' : 'Next →';
+  updateDots();
+}
+
+function selectOption(idx) {
+  answers[current] = idx;
+  document.querySelectorAll('.opt-btn').forEach((b, i) => {
+    b.classList.toggle('selected', i === idx);
+  });
+  document.getElementById('next-btn').disabled = false;
+}
+
+function goNext() {
+  if (answers[current] === null) return;
+  if (current === 9) { showResult(); return; }
+  current++;
+  renderQuestion();
+}
+
+function goBack() {
+  if (current > 0) { current--; renderQuestion(); }
+}
+
+function showResult() {
+  document.getElementById('quiz-section').style.display = 'none';
+  const rs = document.getElementById('result-section');
+  rs.style.display = 'block';
+  rs.classList.add('visible');
+
+  const scores = { D: 0, C: 0, T: 0, A: 0 };
+  answers.forEach((ans, qi) => {
+    if (ans !== null) scores[questions[qi].options[ans].type]++;
+  });
+  const winner = Object.entries(scores).sort((a,b) => b[1]-a[1])[0][0];
+  const arch = archetypes[winner];
+
+  document.getElementById('result-hero').innerHTML = `
+    <span class="result-icon">${arch.icon}</span>
+    <div class="archetype-badge" style="background:${arch.badgeBg};color:${arch.badgeText}">${arch.badge}</div>
+    <div class="result-title">${arch.name}</div>
+    <div class="result-desc">${arch.desc}</div>
+  `;
+
+  document.getElementById('traits-grid').innerHTML = arch.traits.map(t => `
+    <div class="trait-card">
+      <div class="trait-label">${t.label}</div>
+      <div class="trait-val">${t.val}</div>
+    </div>
+  `).join('');
+
+  const allTypes = ['D','C','T','A'];
+  document.getElementById('score-bars').innerHTML = allTypes.map(k => {
+    const a = archetypes[k];
+    const pct = Math.round((scores[k] / 10) * 100);
+    return `
+      <div class="score-bar-row">
+        <div class="score-bar-name">${typeNames[k]}</div>
+        <div class="score-bar-track">
+          <div class="score-bar-fill" style="width:${pct}%;background:${a.barColor}"></div>
+        </div>
+        <div class="score-bar-num">${scores[k]}/10</div>
+      </div>
+    `;
+  }).join('');
+
+  launchConfetti();
+}
+
+function retakeQuiz() {
+  current = 0;
+  answers = new Array(10).fill(null);
+  document.getElementById('result-section').classList.remove('visible');
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('form-success').classList.remove('visible');
+  document.getElementById('email-form').style.display = 'flex';
+  const qs = document.getElementById('quiz-section');
+  qs.style.display = 'block';
+  qs.classList.remove('hidden');
+  renderDots();
+  renderQuestion();
+}
+
+async function submitEmail(e) {
+  e.preventDefault();
+  const name = document.getElementById('email-name').value;
+  const email = document.getElementById('email-addr').value;
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        access_key: '703d8f42-6326-4ee0-ae37-42a0b5d74e35',
+        name: name,
+        email: email,
+        subject: 'New subscriber — Healthcare Professional Quiz',
+        message: `${name} (${email}) signed up via the Healthcare Professional Archetype Quiz.`
+      })
+    });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('email-form').style.display = 'none';
+      document.getElementById('form-success').classList.add('visible');
+    } else {
+      btn.textContent = 'Try again';
+      btn.disabled = false;
+    }
+  } catch {
+    btn.textContent = 'Try again';
+    btn.disabled = false;
+  }
+}
+
+/* ===== CONFETTI ===== */
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colors = ['#EE7331','#C0629A','#19B9A9','#1A8DA9','#086C43','#FFFFFF','#DBD5CA'];
+  const pieces = Array.from({length: 160}, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 200,
+    w: 6 + Math.random() * 8,
+    h: 10 + Math.random() * 14,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    rot: Math.random() * Math.PI * 2,
+    rotSpeed: (Math.random() - 0.5) * 0.15,
+    vx: (Math.random() - 0.5) * 3,
+    vy: 2.5 + Math.random() * 4,
+    opacity: 1
+  }));
+
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    pieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.rotSpeed;
+      if (p.y > canvas.height * 0.7) p.opacity -= 0.015;
+      if (p.opacity > 0 && p.y < canvas.height + 20) {
+        alive = true;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        ctx.restore();
+      }
+    });
+    frame++;
+    if (alive && frame < 300) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+</script>
+</body>
+</html>
